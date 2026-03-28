@@ -1,0 +1,320 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Syne', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgb(20 184 166 / 0.35);
+  color: inherit;
+}
+
+.dark ::selection {
+  background-color: rgb(45 212 191 / 0.25);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(2%, -3%) scale(1.02);
+  }
+  66% {
+    transform: translate(-2%, 2%) scale(0.98);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 18s ease-in-out infinite;
+}
+
+.animate-float-slow-delayed {
+  animation: float-slow 22s ease-in-out infinite;
+  animation-delay: -6s;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+.text-gradient-hero {
+  background: linear-gradient(
+    135deg,
+    rgb(15 23 42) 0%,
+    rgb(15 118 110) 45%,
+    rgb(79 70 229) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient-hero {
+  background: linear-gradient(135deg, rgb(248 250 252) 0%, rgb(45 212 191) 40%, rgb(167 139 250) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary-glow {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgb(13 148 136) 0%, rgb(20 184 166) 50%, rgb(6 182 212) 100%);
+  box-shadow:
+    0 4px 24px -4px rgb(20 184 166 / 0.45),
+    0 0 0 1px rgb(255 255 255 / 0.1) inset;
+}
+
+.btn-primary-glow:hover {
+  box-shadow:
+    0 8px 32px -4px rgb(20 184 166 / 0.55),
+    0 0 0 1px rgb(255 255 255 / 0.15) inset;
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.85) 0%,
+    rgb(255 255 255 / 0.55) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .glass-card {
+  background: linear-gradient(145deg, rgb(15 23 42 / 0.75) 0%, rgb(15 23 42 / 0.45) 100%);
+}
+
+.border-gradient-subtle {
+  position: relative;
+}
+
+.border-gradient-subtle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgb(20 184 166 / 0.5),
+    rgb(99 102 241 / 0.35),
+    rgb(20 184 166 / 0.2)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-gradient-hero-flow {
+  background-size: 280% 280%;
+  animation: gradient-flow 12s ease-in-out infinite;
+}
+
+@keyframes nav-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nav-enter {
+  animation: nav-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-130%) skewX(-15deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-15deg);
+  }
+}
+
+.btn-primary-glow::after {
+  content: '';
+  position: absolute;
+  inset: -30% -50%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.22) 50%,
+    transparent 62%
+  );
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.btn-primary-glow:hover::after {
+  animation: btn-shine 0.85s ease;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(8px, -12px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 14s ease-in-out infinite;
+}
+
+@keyframes border-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.border-gradient-subtle::before {
+  animation: border-glow 5s ease-in-out infinite;
+}
+
+.card-lift {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px) rotate(0.35deg);
+}
+
+.dark .card-lift:hover {
+  transform: translateY(-6px) rotate(-0.35deg);
+}
+
+@keyframes line-grow-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-line-grow {
+  transform-origin: left;
+  animation: line-grow-bar 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.nav-link-line {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+nav[aria-label='Main'] a.group:hover .nav-link-line,
+nav[aria-label='Main'] a.group:focus-visible .nav-link-line {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-slow-delayed,
+  .animate-pulse-glow,
+  .text-gradient-hero-flow,
+  .animate-nav-enter,
+  .animate-twinkle,
+  .animate-float-gentle,
+  .border-gradient-subtle::before,
+  .btn-primary-glow:hover::after {
+    animation: none;
+  }
+
+  .btn-primary-glow::after {
+    display: none;
+  }
+
+  .card-lift:hover {
+    transform: none;
+  }
+
+  .nav-link-line {
+    transform: scaleX(1);
+  }
+
+  .animate-line-grow {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
