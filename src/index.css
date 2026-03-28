@@ -73,15 +73,18 @@ body {
 }
 
 .text-gradient-hero {
+  /* Dark stops throughout so the animated background-position sweep stays readable on light backgrounds */
   background: linear-gradient(
     135deg,
     rgb(15 23 42) 0%,
-    rgb(15 118 110) 45%,
-    rgb(79 70 229) 100%
+    rgb(17 94 89) 38%,
+    rgb(55 48 163) 72%,
+    rgb(15 23 42) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .dark .text-gradient-hero {

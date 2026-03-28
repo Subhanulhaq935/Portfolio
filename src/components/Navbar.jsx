@@ -37,7 +37,7 @@ export function Navbar() {
           className="group relative font-display text-base font-bold tracking-tight sm:text-lg"
           onClick={closeMenu}
         >
-          <span className="bg-gradient-to-r from-slate-900 via-teal-700 to-slate-900 bg-clip-text text-transparent dark:from-white dark:via-teal-300 dark:to-white">
+          <span className="bg-gradient-to-r from-slate-950 via-teal-900 to-slate-950 bg-clip-text text-transparent dark:from-white dark:via-teal-300 dark:to-white">
             Subhan Ul Haq
           </span>
           <span className="absolute -bottom-0.5 left-0 h-0.5 w-0 rounded-full bg-gradient-to-r from-teal-500 to-cyan-400 transition-all duration-300 group-hover:w-full" />
