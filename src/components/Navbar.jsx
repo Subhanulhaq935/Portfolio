@@ -13,11 +13,33 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeHref, setActiveHref] = useState('#home')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const sectionIds = links.map((l) => l.href.slice(1))
+    const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean)
+    if (elements.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible.length > 0) {
+          setActiveHref(`#${visible[0].target.id}`)
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
+    )
+
+    elements.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
   }, [])
 
   const closeMenu = () => setOpen(false)
@@ -44,21 +66,35 @@ export function Navbar() {
         </a>
 
         <ul className="hidden items-center gap-0.5 md:flex">
-          {links.map(({ href, label }) => (
-            <li key={href}>
-              <a
-                href={href}
-                className="group relative rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-300"
-              >
-                <span className="relative z-10">{label}</span>
-                <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-teal-500/0 via-teal-500/10 to-cyan-500/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:via-teal-400/15" />
-                <span
-                  className="nav-link-line absolute bottom-1 left-3.5 right-3.5 z-10 h-0.5 rounded-full bg-gradient-to-r from-teal-500 to-cyan-400 opacity-90"
-                  aria-hidden
-                />
-              </a>
-            </li>
-          ))}
+          {links.map(({ href, label }) => {
+            const isActive = activeHref === href
+            return (
+              <li key={href}>
+                <a
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`group relative rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+                    isActive
+                      ? 'text-teal-700 dark:text-teal-300'
+                      : 'text-slate-600 hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-300'
+                  }`}
+                >
+                  <span className="relative z-10">{label}</span>
+                  <span
+                    className={`absolute inset-0 rounded-xl bg-gradient-to-r from-teal-500/0 via-teal-500/12 to-cyan-500/0 transition-opacity duration-300 dark:via-teal-400/15 ${
+                      isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`}
+                  />
+                  <span
+                    className={`nav-link-line absolute bottom-1 left-3.5 right-3.5 z-10 h-0.5 rounded-full bg-gradient-to-r from-teal-500 to-cyan-400 opacity-90 ${
+                      isActive ? '!scale-x-100' : ''
+                    }`}
+                    aria-hidden
+                  />
+                </a>
+              </li>
+            )
+          })}
         </ul>
 
         <div className="flex items-center gap-2">

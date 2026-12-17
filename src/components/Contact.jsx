@@ -79,8 +79,19 @@ export function Contact() {
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [notice, setNotice] = useState(null)
+  const [copiedEmail, setCopiedEmail] = useState(false)
 
   const whatsappUrl = useMemo(() => getWhatsAppUrl(), [])
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setCopiedEmail(true)
+      window.setTimeout(() => setCopiedEmail(false), 2000)
+    } catch {
+      window.location.href = `mailto:${contact.email}`
+    }
+  }
 
   const validate = useCallback((v = values) => {
     const next = {}
@@ -190,12 +201,21 @@ export function Contact() {
             <div className="glass-card border-gradient-subtle flex h-full flex-col gap-8 rounded-3xl border border-slate-200/70 p-8 shadow-xl shadow-slate-900/5 dark:border-slate-700/60">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">Email</p>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="mt-2 inline-block break-all text-lg font-bold text-slate-900 transition hover:text-teal-600 dark:text-white dark:hover:text-teal-400"
-                >
-                  {contact.email}
-                </a>
+                <div className="mt-2 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="inline-block break-all text-lg font-bold text-slate-900 transition hover:text-teal-600 dark:text-white dark:hover:text-teal-400"
+                  >
+                    {contact.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white/90 px-2.5 py-1 text-xs font-bold text-slate-700 shadow-sm transition hover:border-teal-400 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-teal-300"
+                  >
+                    {copiedEmail ? 'Copied ✓' : 'Copy'}
+                  </button>
+                </div>
               </div>
 
               <div>
@@ -331,6 +351,25 @@ export function Contact() {
                   <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
                     Subject <span className="text-slate-400 dark:text-slate-500">(optional)</span>
                   </label>
+                  <div className="mb-2.5 flex flex-wrap gap-1.5">
+                    {['Internship', 'Project Inquiry', 'Collaboration', 'Say Hello'].map((chip) => {
+                      const active = values.subject === chip
+                      return (
+                        <button
+                          key={chip}
+                          type="button"
+                          onClick={() => setValues((prev) => ({ ...prev, subject: chip }))}
+                          className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                            active
+                              ? 'border-teal-500 bg-teal-500/15 text-teal-800 dark:text-teal-300'
+                              : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-400/60 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300'
+                          }`}
+                        >
+                          {chip}
+                        </button>
+                      )
+                    })}
+                  </div>
                   <input
                     id="contact-subject"
                     name="subject"
@@ -343,9 +382,14 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                    Message <span className="text-red-500">*</span>
-                  </label>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                      Message <span className="text-red-500">*</span>
+                    </label>
+                    <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+                      {values.message.length} chars
+                    </span>
+                  </div>
                   <textarea
                     id="contact-message"
                     name="message"
